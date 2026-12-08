@@ -1,0 +1,20 @@
+# dsh-uncensored-tweaks —— dshu profile 的个人运行时补丁层。
+#
+# 功能一：接管基础“破甲提示词”，在插件设置页用一个开关修改/还原，
+# 全程不改动打包的 app.asar（破甲正文在 app.asar 内，无法用文件替换）。
+#
+# (a) 在本 profile 关掉内置 armor，让它不注册任何 section。
+#     禁用/移除本 bundle 即撤掉此覆盖，内置 armor 会自动恢复（还原）。
+- id: uncensored-armor
+  name: '@deepseek-ai/dsh-uncensored-armor'
+  config:
+    language: none
+#
+# (b) 插入本插件自己的行（行 id 用包名，且不带 config —— 靠 Config 默认值，
+#     与 profile 覆盖不冲突）。apply 里注册同名 section 'uncensored:armor'。
+- insert:
+    - id: dsh-uncensored-tweaks
+      name: 'dsh-uncensored-tweaks'
+#
+# 功能二（隐藏左侧“低峰时段 + 余额”面板）不在此处：用 profile 的
+# balance.enabled=false 持久化（该构建没有单独的“侧边栏”开关）。

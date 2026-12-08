@@ -1,0 +1,34 @@
+{
+  "name": "dsh-uncensored-tweaks",
+  "version": "0.5.4",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "description": "dshu 个人定制插件：设置页「定制设置」里用开关控制——破甲提示词用改后版本/内置原文、关闭输入框拼写检查（合并自 dsh-spellcheck-off）、硬关闭跨会话记忆（不注入/不显示 memory 工具/模型不写入）、关闭切换模式动画（圆形扩散/卡片弹入）；并提供「重新加载界面」按钮与 Ctrl+R/F5 刷新快捷键。",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "src",
+    "client/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
